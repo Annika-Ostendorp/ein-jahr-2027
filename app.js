@@ -4,9 +4,9 @@ const app = document.getElementById('app')
 const MONTHS = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember']
 const DAYS = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag']
 const WORLDS = {
-  literature: { title: 'Ein Jahr in Worten', tagline: 'Jeden Tag eine Seite Welt', archive: 'Regal', open: 'Lesen', icons: ['book', 'shelf'], tones: ['#D9722E', '#2E6B57', '#E8B44A'] },
-  photography: { title: 'The Unseen Frame', tagline: 'Bilder, in denen mehr steckt', archive: 'Archiv', open: 'Zum Bild', icons: ['aperture', 'photos'], tones: ['#C98B4A', '#3D4A5C', '#1B1D22'] },
-  runeterra: { title: 'Hinter der Karte', tagline: 'Was unter der Oberfläche liegt', archive: 'Funde', open: 'Lesen', icons: ['peak', 'map'], tones: ['#2FB6C9', '#5B4BE0', '#132A38'] }
+  literature: { title: 'Ein Jahr in Worten', tagline: 'Bücher und die Menschen dahinter', archive: 'Regal', open: 'Lesen', icons: ['book', 'shelf'], tones: ['#D9722E', '#2E6B57', '#E8B44A'] },
+  photography: { title: 'The Unseen Frame', tagline: 'Fotografien und wie sie entstanden sind', archive: 'Archiv', open: 'Zum Bild', icons: ['aperture', 'photos'], tones: ['#C98B4A', '#3D4A5C', '#1B1D22'] },
+  runeterra: { title: 'Hinter der Karte', tagline: 'Geschichten aus League of Legends', archive: 'Funde', open: 'Lesen', icons: ['peak', 'map'], tones: ['#2FB6C9', '#5B4BE0', '#132A38'] }
 }
 const ICON = {
   book: '<path d="M4 5.5c2.7-1 5.6-.8 8 .9 2.4-1.7 5.300-1.900 8-.9v13c-2.700-1-5.600-.8-8 .9-2.400-1.700-5.300-1.900-8-.9z"/><path d="M12 6.400v13"/>',
@@ -22,6 +22,11 @@ const ICON = {
   gear: '<path d="M3 8h9M18 8h3M3 16h3M12 16h9"/><circle cx="15" cy="8" r="2.600"/><circle cx="9" cy="16" r="2.600"/>',
   share: '<path d="M12 14V3M8 6.500 12 2.700l4 3.800M7 10H5v11h14V10h-2"/>', close: '<path d="m6 6 12 12M18 6 6 18"/>', down: '<path d="m5 9 7 7 7-7"/>', check: '<path d="m5 12.500 4.500 4.500L19 7.500"/>'
 }
+Object.assign(ICON, {
+  person: '<circle cx="12" cy="8" r="3.8"/><path d="M4.500 20c.8-4 3.800-6 7.500-6s6.700 2 7.500 6"/>', smile: '<circle cx="12" cy="12" r="8.500"/><path d="M8.300 14.200c1.900 2.700 5.500 2.700 7.400 0M9 9.600v.1M15 9.600v.1"/>', archive: '<rect x="3.500" y="4.500" width="17" height="4.500" rx="1.300"/><path d="M5 9v9a1.500 1.500 0 0 0 1.500 1.500h11A1.500 1.500 0 0 0 19 18V9M10 12.500h4"/>', quote: '<path d="M10 7c-3 .9-4.700 3-4.700 6.200V17H10v-4.500H7.600M19 7c-3 .9-4.700 3-4.700 6.200V17H19v-4.500h-2.400"/>', leaf: '<path d="M5 19c0-9 5-13.500 14.500-14C19.500 14 15 19 8 18M5 19c1.500-4 4.500-7 8.500-8.500"/>',
+  frame: '<path d="M4 8.500V5.500A1.500 1.500 0 0 1 5.500 4h3M15.500 4h3A1.500 1.500 0 0 1 20 5.500v3M20 15.500v3a1.500 1.500 0 0 1-1.500 1.500h-3M8.500 20h-3A1.500 1.500 0 0 1 4 18.500v-3"/><circle cx="12" cy="12" r="3.200"/>', timer: '<circle cx="12" cy="13.500" r="7"/><path d="M12 9.500v4l2.500 1.500M9.500 3.500h5"/>', sun: '<circle cx="12" cy="12" r="3.800"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/>', grid: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.330h16M4 14.660h16M9.330 4v16M14.660 4v16"/>',
+  spark: '<path d="M12 3.500c.8 5.200 3.300 7.700 8.500 8.500-5.200.8-7.700 3.300-8.500 8.500-.8-5.200-3.300-7.700-8.500-8.500 5.200-.8 7.700-3.300 8.500-8.500z"/>', music: '<path d="M9 17.500V6l10-2v11.500"/><circle cx="6.800" cy="17.500" r="2.300"/><circle cx="16.800" cy="15.500" r="2.300"/>', trophy: '<path d="M8 4h8v5.500a4 4 0 0 1-8 0zM8 6H4.500c0 3 1.500 4.800 3.900 5M16 6h3.500c0 3-1.500 4.800-3.900 5M12 13.500V17M8.500 20h7M9.500 20c0-2 1-3 2.500-3s2.500 1 2.500 3"/>', film: '<rect x="3.500" y="5" width="17" height="14" rx="2"/><path d="M8 5v14M16 5v14M3.500 12h17M3.500 8.500H8M3.500 15.500H8M16 8.500h4.500M16 15.500h4.500"/>'
+})
 const icon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[name]}</svg>`
 const esc = text => String(text ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`)
 const safeURL = url => { try { return new URL(url).protocol === 'https:' ? esc(url) : '#' } catch { return '#' } }
@@ -111,8 +116,9 @@ function bookStage(world, list, size = 270) {
   const order = one ? [0] : [1, 2, 0]
   return `<div class="books" data-rest="${one ? 30 : 9}" role="img" aria-label="${esc(shown.map(b => `${b.title} von ${b.author}`).join(', '))}"><div class="shelf3d">${order.filter(i => shown[i]).map(i => book3d(world, shown[i], places[i], one ? size : i ? size * .74 : size * .84)).join('')}</div></div>`
 }
-const FOCUS = { 'riot-aurelionsol_0.jpg': 54, 'riot-kassadin_0.jpg': 68, 'riot-ahri_15.jpg': 51, 'riot-jayce_0.jpg': 78 }
-const splash = (world, media) => `<div class="splash" style="--focus:${FOCUS[media.file] ?? 50}%">${img(world, media)}</div>`
+// Schiebt das Gesicht in die Mitte: Anteil des Überstands, 7 Punkte Rand für die langsame Fahrt.
+const gaze = (m, ratio) => { if (!m.focus) return 50; const over = m.aspectRatio / ratio; return over <= 1 ? 50 : Math.min(93, Math.max(7, ((m.focus.x + m.focus.width / 2) * over - .5) / (over - 1) * 100)) }
+const splash = (world, media) => `<div class="splash" style="--focus:${gaze(media, 1.13).toFixed(1)}%">${img(world, media)}</div>`
 function lens(entry) {
   const m = entry.media
   return `<div class="photo" style="--ratio:${m.aspectRatio}" data-ratio="${m.aspectRatio}" ${m.focus ? `data-focus='${JSON.stringify([m.focus.x + m.focus.width / 2, m.focus.y + m.focus.height / 2])}'` : ''}>${img(entry.world, m)}${m.focus ? `<div class="lens" style="left:50%;top:50%" aria-hidden="true">${img(entry.world, { ...m, altText: '' })}</div>` : ''}</div>
@@ -126,14 +132,14 @@ function stage(entry) {
 }
 function tile(entry) {
   const cover = entry.book?.cover, media = entry.media
-  return `<button class="tile" data-do="open" data-id="${entry.id}" style="${tint(tones(entry))}"><span class="pic ${media ? '' : 'cover'}">${media ? img(entry.world, media, 'loading="lazy"') : cover ? img(entry.world, cover) : ''}</span><b>${esc(entry.title)}</b><small>${short(entry.date)}</small></button>`
+  return `<button class="tile" data-do="open" data-id="${entry.id}" style="${tint(tones(entry))}"><span class="pic ${media ? '' : 'cover'}">${media ? img(entry.world, media, `loading="lazy" style="object-position:${entry.world === 'runeterra' ? gaze(media, 1).toFixed(0) : 50}% 30%"`) : cover ? img(entry.world, cover) : ''}</span><b>${esc(entry.title)}</b><small>${short(entry.date)}</small></button>`
 }
 function recent(world, except) {
   const list = out(world).filter(e => e.id !== except).slice(0, 8)
   return list.length ? `<section class="stack" style="margin-top:44px"><h2 class="pad">Zuletzt</h2><div class="row">${list.map(tile).join('')}</div></section>` : ''
 }
 function shop(world, book) {
-  return `<div class="card shop"><div class="info">${book.cover ? img(world, book.cover) : ''}<div><b>${esc(book.title)}</b><br>${esc(book.author)}<p class="small" style="margin-top:6px">${esc(book.publisher)}, ${book.year}${book.pages ? `<br>${book.pages} Seiten` : ''}<br>ISBN ${esc(book.isbn)}</p></div></div>
+  return `<div class="card shop"><div class="info">${book.cover ? img(world, book.cover) : ''}<div><b>${esc(book.title)}</b><br>${esc(book.author)}<p class="small" style="margin-top:6px">${esc(book.publisher)}${book.year ? `, ${book.year}` : ''}${book.pages ? `<br>${book.pages} Seiten` : ''}<br>ISBN ${esc(book.isbn)}</p></div></div>
   <div class="where">${open[world].library.retailers.map(r => { const url = book.url && new URL(book.url).hostname.endsWith(r.host) ? book.url : r.searchTemplate.replace('{isbn}', book.isbn.replace(/-/g, '')); return `<a class="pill glass" href="${safeURL(url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)}</a>` }).join('')}</div>${book.cover ? credit(book.cover) : ''}</div>`
 }
 
@@ -144,10 +150,16 @@ const many = () => Object.keys(open).length > 1
 const topbar = () => `<div class="bar">${many() ? `<button class="round glass accent" data-do="worlds" aria-label="Welt wechseln">${icon('worlds')}</button>` : '<span></span>'}<button class="round glass accent" data-do="settings" aria-label="Einstellungen">${icon('gear')}</button></div>`
 const tabbar = () => { const w = WORLDS[world]; return `<nav class="tabs glass" role="tablist">${[['today', 'Heute', w.icons[0]], ['archive', w.archive, w.icons[1]], ['notes', 'Gedanken', 'note']].map(([id, name, i]) => `<button class="tab" role="tab" data-do="tab" data-id="${id}" aria-selected="${tab === id}">${icon(i)}${name}</button>`).join('')}</nav>` }
 
+/** Worum es in diesem Kalender geht. Steht vor dem 1. Januar auf der Startseite, danach beim ersten Öffnen und in den Einstellungen. */
+const topics = me => `<h2>Das erwartet dich</h2><p class="lead" style="margin-top:8px">${esc(me.intro)}</p><ul class="topics">${me.topics.map(t => `<li><span class="accent">${icon(t.icon)}</span><div><b>${esc(t.name)}</b><p>${esc(t.text)}</p></div></li>`).join('')}</ul>`
+function introSheet() {
+  store.set('intro.' + world, true)
+  sheet(`<h1>${WORLDS[world].title}</h1>${topics(open[world])}<button class="main" data-close>Weiter</button>`)
+}
 function todayScreen() {
   const now = edition(world), info = WORLDS[world], me = open[world], entry = now.entry
   if (now.kind === 'end') return page(info.tones, `<div class="pad stack" style="padding-top:30vh"><h1>2027 ist zu Ende</h1><p class="lead">Alle Entdeckungen und deine Gedanken bleiben hier.</p></div>`)
-  if (now.kind === 'eve') return page(entry ? tones(entry) : info.tones, `${entry ? stage(entry) : ''}<div class="pad stack" style="padding-top:18px"><h1>Für ${esc(store.get('name.' + world, me.recipient))}</h1><p class="lead" style="color:var(--ink)">${esc(me.dedication)}</p>${entry ? `<div class="actions" style="margin-top:8px"><button class="main" data-do="open" data-id="${entry.id}">Heute schon hineinschauen</button></div>` : ''}<p class="small">Es beginnt am 1. Januar 2027.</p></div>`)
+  if (now.kind === 'eve') return page(entry ? tones(entry) : info.tones, `${entry ? stage(entry) : ''}<div class="pad stack" style="padding-top:18px"><h1>Für ${esc(store.get('name.' + world, me.recipient))}</h1><p class="lead" style="color:var(--ink)">${esc(me.dedication)}</p>${entry ? `<div class="actions" style="margin-top:8px"><button class="main" data-do="open" data-id="${entry.id}">Heute schon hineinschauen</button></div>` : ''}<p class="small">Es beginnt am 1. Januar 2027.</p></div><div class="pad" style="margin-top:40px">${topics(me)}</div>`)
   const again = now.kind === 'again'
   return page(tones(entry), `<div class="pad">${date(today())}</div><div class="hero">${stage(entry)}</div><div class="pad"><h1>${again ? 'Heute aus dem Archiv' : esc(entry.title)}</h1><p class="lead" style="margin-top:10px">${again ? `Für heute gibt es noch keinen neuen Beitrag. Stattdessen: ${esc(entry.title)}` : esc(entry.lead)}</p><div class="actions"><button class="main" data-do="open" data-id="${entry.id}">${again ? 'Noch einmal öffnen' : info.open}</button>${markButton(entry)}</div></div>${entry.book && !again ? `<section class="pad stack" style="margin-top:44px"><h2>Zum Weiterlesen</h2>${shop(world, entry.book)}</section>` : ''}${recent(world, entry.id)}`)
 }
@@ -237,7 +249,7 @@ function render() {
   const state = history.state ?? {}
   if (state.story && world) { const entry = find(world, state.story); if (entry) return show(storyScreen(entry), () => { const root = app.firstElementChild; dig(entry, root) }) }
   if (!world) return show(pickerScreen())
-  show({ today: todayScreen, archive: archiveScreen, notes: notesScreen }[tab]())
+  show({ today: todayScreen, archive: archiveScreen, notes: notesScreen }[tab](), () => { if (tab === 'today' && !params.get('film') && !store.get('intro.' + world) && edition(world).kind !== 'eve') introSheet() })
 }
 function watchPicker(picker) {
   const dots = app.querySelectorAll('.dots i'), rooms = app.querySelectorAll('[data-room]')
@@ -288,10 +300,12 @@ function settingsSheet() {
   const look = store.get('look', 'auto')
   sheet(`<h2>Einstellungen</h2><label class="stack" style="gap:6px"><span class="small">Anrede</span><input value="${esc(store.get('name.' + world, open[world].recipient))}" autocomplete="given-name"></label>
   ${world === 'literature' ? `<div class="stack" style="gap:6px"><span class="small">Erscheinungsbild</span><div class="seg">${[['auto', 'System'], ['light', 'Hell'], ['dark', 'Dunkel']].map(([id, n]) => `<button aria-pressed="${look === id}" data-look="${id}">${n}</button>`).join('')}</div></div>` : ''}
+  <button class="pill glass" data-intro>${icon(WORLDS[world].icons[0])}Über diesen Kalender</button>
   <button class="pill glass" data-export>${icon('share')}Alle Gedanken sichern</button>
   <p class="small">Gemerktes und Gedanken bleiben auf diesem iPhone. Es gibt kein Konto, keine Werbung und keine Auswertung. Dieser Kalender ist ein privates Geschenk. Buchumschläge und Bilder gehören den genannten Verlagen, Museen und Studios.</p><button class="main" data-close>Fertig</button>`, box => {
     box.querySelector('input').onchange = e => { store.set('name.' + world, e.target.value.trim()) }
     box.querySelectorAll('[data-look]').forEach(b => { b.onclick = () => { store.set('look', b.dataset.look); box.remove(); render() } })
+    box.querySelector('[data-intro]').onclick = () => { box.remove(); introSheet() }
     box.querySelector('[data-export]').onclick = async () => {
       const text = Object.entries(notes()).map(([id, n]) => `${find(world, id)?.title ?? id}\n${n.text}`).join('\n\n') || 'Noch keine Gedanken notiert.'
       try { await (navigator.share ? navigator.share({ title: 'Meine Gedanken 2027', text }) : navigator.clipboard.writeText(text)) } catch { /* abgebrochen */ }
@@ -330,7 +344,7 @@ async function start() {
     try {
       const key = await openKey(id, word, locks[id])
       const library = JSON.parse(new TextDecoder().decode(await unlock(await load(locks[id].data), key)))
-      open[id] = { key, library, recipient: library.recipient, dedication: library.dedication }
+      open[id] = { key, library, recipient: library.recipient, dedication: library.dedication, intro: library.intro, topics: library.topics }
       words[id] = word
     } catch (error) { if (!(error instanceof DOMException) && error.name !== 'OperationError') throw error }
     delete words['?' + id]
