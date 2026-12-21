@@ -104,6 +104,7 @@ const marks = () => store.get('marks', []), notes = () => store.get('notes', {})
 const date = day => { const p = parts(day); return `<div class="date" role="text" aria-label="${p.weekday}, ${p.d}. ${p.month} ${p.y}"><b>${String(p.d).padStart(2, '0')}</b><span><small>${p.weekday}</small>${p.month}</span></div>` }
 const credit = media => `<a class="credit" href="${safeURL(media.sourceURL)}" target="_blank" rel="noopener noreferrer">${esc(media.credit)} · ${esc(media.license)}${media.isCrop ? ' · Ausschnitt' : ''}</a>`
 const nature = kind => kind === 'fact' ? '' : `<span class="nature">${{ interpretation: 'Einordnung', hypothesis: 'Vermutung', missing: 'Nicht bekannt' }[kind]}</span>`
+const noteCard = (entry, note) => `<button class="card stack" style="text-align:left;gap:10px" data-do="note" data-id="${entry.id}">${note ? `<p class="prose">${esc(note.text)}</p><span class="small">Notiert am ${short(note.on)}</span>` : `${entry.prompt ? `<h3>${esc(entry.prompt)}</h3>` : ''}<span class="accent" style="font-weight:600">Gedanken festhalten</span>`}</button>`
 const markButton = (entry, glass = true) => { const on = marks().includes(entry.id); return `<button class="round ${glass ? 'glass' : ''} accent" data-do="mark" data-id="${entry.id}" aria-label="${on ? 'Nicht mehr merken' : 'Für später merken'}">${icon(on ? 'marked' : 'mark')}</button>` }
 
 function book3d(world, book, place, height) {
@@ -195,7 +196,7 @@ function footer(entry) {
   const note = notes()[entry.id], related = out(entry.world).filter(e => e.id !== entry.id && e.tags.some(t => entry.tags.includes(t))).slice(0, 3)
   return `<div class="pad stack" style="gap:34px;margin-top:44px">
   ${books(entry).length ? `<section class="stack"><h2>${books(entry).length > 1 ? 'Die Bücher dazu' : 'Das Buch dazu'}</h2>${books(entry).map(b => shop(entry.world, b)).join('')}</section>` : ''}
-  <button class="card stack" style="text-align:left;gap:10px" data-do="note" data-id="${entry.id}">${note ? `<p class="prose">${esc(note.text)}</p><span class="small">Notiert am ${short(note.on)}</span>` : `${entry.prompt ? `<h3>${esc(entry.prompt)}</h3>` : ''}<span class="accent" style="font-weight:600">Gedanken festhalten</span>`}</button>
+  ${noteCard(entry, note)}
   ${entry.links.length ? `<section><h2 style="margin-bottom:8px">Weiterlesen</h2>${entry.links.map(l => `<a class="link" href="${safeURL(l.url)}" target="_blank" rel="noopener noreferrer"><span><b>${esc(l.label)}</b><br><span class="small">${esc(new URL(l.url).hostname.replace(/^www\./, ''))}</span></span>${icon('out')}</a>`).join('')}</section>` : ''}</div>
   ${related.length ? `<section class="stack" style="margin-top:34px"><h2 class="pad">Passt dazu</h2><div class="row">${related.map(tile).join('')}</div></section>` : ''}
   <div class="pad" style="margin-top:26px"><details><summary>${entry.sources.length} ${entry.sources.length > 1 ? 'Quellen' : 'Quelle'}${icon('next')}</summary>${entry.sources.map(s => `<a class="link small" href="${safeURL(s.url)}" target="_blank" rel="noopener noreferrer"><span><span style="color:var(--ink)">${esc(s.title)}</span><br>${esc(s.publisher)}, geprüft am ${short(s.checkedOn)}</span>${icon('out')}</a>`).join('')}${entry.world === 'runeterra' ? '<p class="small" style="padding-top:12px">„Hinter der Karte“ ist ein privates, kostenloses Fanprojekt. Riot Games unterstützt oder sponsert es nicht.</p>' : ''}</details></div>`
@@ -292,7 +293,9 @@ function noteSheet(entry) {
     box.querySelector('.main').onclick = () => {
       const all = notes(), text = area.value.trim(); if (text) all[entry.id] = { text, on: iso(new Date()) }; else delete all[entry.id]
       if (!store.set('notes', all)) return alert('Das konnte nicht gesichert werden. Ist der Speicher voll oder „Privates Surfen“ an?')
-      close(); render()
+      close()
+      const card = app.querySelector(`button.card[data-do="note"][data-id="${entry.id}"]`)
+      if (card) card.outerHTML = noteCard(entry, notes()[entry.id]); else render()
     }
   })
 }
