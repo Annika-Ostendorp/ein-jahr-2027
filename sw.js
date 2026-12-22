@@ -1,6 +1,6 @@
 // Hält den Kalender offline bereit. Verschlüsselte Bilder tragen ihren Fingerabdruck im Namen und ändern sich nie.
-const CACHE = 'jahr-6d1cc6b174', PICTURES = 'jahr-bilder'
-self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "app.js?v=6d1cc6b174", "app.css?v=6d1cc6b174", "schloesser.json", "worte/", "bilder/", "karte/"])).then(() => self.skipWaiting())))
+const CACHE = 'jahr-399c4cbf6e', PICTURES = 'jahr-bilder'
+self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "app.js?v=399c4cbf6e", "app.css?v=399c4cbf6e", "schloesser.json", "worte/", "bilder/", "karte/"])).then(() => self.skipWaiting())))
 self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== PICTURES).map(k => caches.delete(k)))).then(() => self.clients.claim())))
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url)
