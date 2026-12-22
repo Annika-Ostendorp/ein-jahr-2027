@@ -86,13 +86,15 @@ const parts = day => { const [y, m, d] = day.split('-').map(Number); return { y,
 const short = day => { const p = parts(day); return `${p.d}. ${p.month}` }
 const FIRST = '2027-01-01', LAST = '2027-12-31'
 const out = world => open[world].library.entries.filter(e => e.date <= today()).sort((a, b) => b.date.localeCompare(a.date))
-const find = (world, id) => out(world).find(e => e.id === id)
+/** Vor dem 1. Januar darf man den Beitrag zu Heiligabend schon vorab öffnen. */
+const preview = world => today() < FIRST ? [...open[world].library.entries].filter(e => e.date < FIRST).sort((a, b) => a.date.localeCompare(b.date))[0] : undefined
+const find = (world, id) => out(world).find(e => e.id === id) ?? (preview(world)?.id === id ? preview(world) : undefined)
 const tones = entry => entry.tones ?? WORLDS[entry.world].tones
 const books = entry => [entry.book, ...(entry.moreBooks ?? [])].filter(Boolean)
 function edition(world) {
   const day = today(), past = out(world)
   if (day > LAST) return { kind: 'end' }
-  if (day < FIRST) return { kind: 'eve', entry: past[0] }
+  if (day < FIRST) return { kind: 'eve', entry: past[0] ?? preview(world) }
   const entry = past.find(e => e.date === day)
   if (entry) return { kind: 'day', entry }
   const seen = past.filter(e => e.media || e.book), p = parts(day)
@@ -354,7 +356,11 @@ async function start() {
   }
   if (!Object.keys(open).length) return gate(locks)
   store.set('words', words)
-  world = many() ? (params.get('welt') || null) : Object.keys(open)[0]
+  // Auf der eigenen Seite (worte/, bilder/, karte/) gibt es nur den eigenen Kalender, auch wenn auf dem Gerät mehrere freigeschaltet sind.
+  const home = { worte: 'literature', bilder: 'photography', karte: 'runeterra' }[location.pathname.split('/').filter(Boolean).pop()]
+  if (home && open[home]) for (const id of Object.keys(open)) if (id !== home) delete open[id]
+  const linked = Object.keys(locks).filter(id => params.get(id) && open[id])
+  world = home && open[home] ? home : linked.length === 1 ? linked[0] : many() ? (params.get('welt') || null) : Object.keys(open)[0]
   history.replaceState({}, '')
   render()
   if (!edition(world ?? Object.keys(open)[0]).entry) hint()
