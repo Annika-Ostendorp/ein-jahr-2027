@@ -9,6 +9,7 @@ const WORLDS = {
   runeterra: { title: 'Hinter der Karte', tagline: 'Geschichten aus League of Legends', archive: 'Funde', open: 'Lesen', icons: ['peak', 'map'], tones: ['#2FB6C9', '#5B4BE0', '#132A38'] }
 }
 const ICON = {
+  bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
   book: '<path d="M4 5.5c2.7-1 5.6-.8 8 .9 2.4-1.7 5.300-1.900 8-.9v13c-2.700-1-5.600-.8-8 .9-2.400-1.700-5.300-1.900-8-.9z"/><path d="M12 6.400v13"/>',
   shelf: '<path d="M4 4h3.500v16H4zM9.500 7H13v13H9.500zM15.200 5.300l3.300-.9 3 14.900-3.300.8z"/>',
   aperture: '<circle cx="12" cy="12" r="9"/><path d="M14.300 8 20.500 9M9.700 16l-6.200-1M8.500 11.400 12 3M15.500 12.600 12 21M10 8l-5.300-1.700M14 16l5.300 1.700"/>',
@@ -309,7 +310,9 @@ function settingsSheet() {
   ${world === 'literature' ? `<div class="stack" style="gap:6px"><span class="small">Erscheinungsbild</span><div class="seg">${[['auto', 'System'], ['light', 'Hell'], ['dark', 'Dunkel']].map(([id, n]) => `<button aria-pressed="${look === id}" data-look="${id}">${n}</button>`).join('')}</div></div>` : ''}
   <button class="pill glass" data-intro>${icon(WORLDS[world].icons[0])}Über diesen Kalender</button>
   <button class="pill glass" data-export>${icon('share')}Alle Gedanken sichern</button>
-  <p class="small">Gemerktes und Gedanken bleiben auf diesem iPhone. Es gibt kein Konto, keine Werbung und keine Auswertung. Dieser Kalender ist ein privates Geschenk. Buchumschläge und Bilder gehören den genannten Verlagen, Museen und Studios.</p><button class="main" data-close>Fertig</button>`, box => {
+  <a class="pill glass" href="${BASE}${{ literature: 'worte', photography: 'bilder', runeterra: 'karte' }[world]}/erinnerung.ics">${icon('bell')}Tägliche Erinnerung um 8 Uhr</a>
+  <p class="small">Legt im Kalender einen Termin an, der jeden Morgen um 8 Uhr an den neuen Beitrag erinnert. Danach „Alle hinzufügen“ wählen.</p>
+  <p class="small">Gemerktes und Gedanken bleiben auf diesem Gerät. Es gibt kein Konto, keine Werbung und keine Auswertung. Dieser Kalender ist ein privates Geschenk. Buchumschläge und Bilder gehören den genannten Verlagen, Museen und Studios.</p><button class="main" data-close>Fertig</button>`, box => {
     box.querySelector('input').onchange = e => { store.set('name.' + world, e.target.value.trim()) }
     box.querySelectorAll('[data-look]').forEach(b => { b.onclick = () => { store.set('look', b.dataset.look); box.remove(); render() } })
     box.querySelector('[data-intro]').onclick = () => { box.remove(); introSheet() }

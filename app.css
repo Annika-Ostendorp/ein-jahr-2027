@@ -216,3 +216,5 @@ textarea { min-height: 180px; resize: none; }
 .topics svg { width: 30px; height: 30px; }
 .topics b { font: 650 17px/1.3 var(--sans); }
 .topics p { color: var(--quiet); font: 400 16px/1.42 var(--sans); margin-top: 2px; }
+
+a.pill { color: inherit; text-decoration: none; }
