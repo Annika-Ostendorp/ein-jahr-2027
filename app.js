@@ -6,7 +6,8 @@ const DAYS = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freita
 const WORLDS = {
   literature: { title: 'Ein Jahr in Worten', tagline: 'Bücher und die Menschen dahinter', archive: 'Regal', open: 'Lesen', icons: ['book', 'shelf'], tones: ['#D9722E', '#2E6B57', '#E8B44A'] },
   photography: { title: 'The Unseen Frame', tagline: 'Fotografien und wie sie entstanden sind', archive: 'Archiv', open: 'Zum Bild', icons: ['aperture', 'photos'], tones: ['#C98B4A', '#3D4A5C', '#1B1D22'] },
-  runeterra: { title: 'Hinter der Karte', tagline: 'Geschichten aus League of Legends', archive: 'Funde', open: 'Lesen', icons: ['peak', 'map'], tones: ['#2FB6C9', '#5B4BE0', '#132A38'] }
+  runeterra: { title: 'Hinter der Karte', tagline: 'Geschichten aus League of Legends', archive: 'Funde', open: 'Lesen', icons: ['peak', 'map'], tones: ['#2FB6C9', '#5B4BE0', '#132A38'] },
+  music: { title: 'Liner Notes', tagline: 'Die Geschichten hinter deiner Musik', archive: 'Plattenkiste', open: 'Lesen', icons: ['disc', 'crate'], tones: ['#F2A07B', '#8A4FD8', '#1B1030'] }
 }
 const ICON = {
   bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
@@ -24,6 +25,8 @@ const ICON = {
   share: '<path d="M12 14V3M8 6.500 12 2.700l4 3.800M7 10H5v11h14V10h-2"/>', close: '<path d="m6 6 12 12M18 6 6 18"/>', down: '<path d="m5 9 7 7 7-7"/>', check: '<path d="m5 12.500 4.500 4.500L19 7.500"/>'
 }
 Object.assign(ICON, {
+  disc: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.600"/><path d="M12 5.500a6.500 6.500 0 0 1 6.500 6.500"/>', crate: '<rect x="3.500" y="9" width="17" height="11" rx="1.500"/><path d="M6.500 9V4.500h3.500V9M10.500 9V3.500h3.500V9M14.500 9V5h3V9M3.500 14h17"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21M8.500 21h7"/>', loop: '<path d="M4 12a6 6 0 0 1 6-6h8.500M15.500 3l3 3-3 3M20 12a6 6 0 0 1-6 6H5.500M8.500 21l-3-3 3-3"/>', fader: '<path d="M6 3v18M12 3v18M18 3v18"/><rect x="3.800" y="13" width="4.400" height="3" rx="1"/><rect x="9.800" y="6" width="4.400" height="3" rx="1"/><rect x="15.800" y="10" width="4.400" height="3" rx="1"/>', wave: '<path d="M3 12h2M7 8v8M11 4v16M15 7v10M19 10v4M21 12h0"/>',
   person: '<circle cx="12" cy="8" r="3.8"/><path d="M4.500 20c.8-4 3.800-6 7.500-6s6.700 2 7.500 6"/>', smile: '<circle cx="12" cy="12" r="8.500"/><path d="M8.300 14.200c1.900 2.700 5.500 2.700 7.400 0M9 9.600v.1M15 9.600v.1"/>', archive: '<rect x="3.500" y="4.500" width="17" height="4.500" rx="1.300"/><path d="M5 9v9a1.500 1.500 0 0 0 1.500 1.500h11A1.500 1.500 0 0 0 19 18V9M10 12.500h4"/>', quote: '<path d="M10 7c-3 .9-4.700 3-4.700 6.200V17H10v-4.500H7.600M19 7c-3 .9-4.700 3-4.700 6.200V17H19v-4.500h-2.400"/>', leaf: '<path d="M5 19c0-9 5-13.500 14.500-14C19.500 14 15 19 8 18M5 19c1.500-4 4.500-7 8.500-8.500"/>',
   frame: '<path d="M4 8.500V5.500A1.500 1.500 0 0 1 5.500 4h3M15.500 4h3A1.500 1.500 0 0 1 20 5.500v3M20 15.500v3a1.500 1.500 0 0 1-1.500 1.500h-3M8.500 20h-3A1.500 1.500 0 0 1 4 18.500v-3"/><circle cx="12" cy="12" r="3.200"/>', timer: '<circle cx="12" cy="13.500" r="7"/><path d="M12 9.500v4l2.500 1.500M9.500 3.500h5"/>', sun: '<circle cx="12" cy="12" r="3.800"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/>', grid: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.330h16M4 14.660h16M9.330 4v16M14.660 4v16"/>',
   spark: '<path d="M12 3.500c.8 5.200 3.300 7.700 8.500 8.500-5.200.8-7.700 3.300-8.500 8.500-.8-5.200-3.300-7.700-8.500-8.500 5.200-.8 7.700-3.300 8.500-8.500z"/>', music: '<path d="M9 17.500V6l10-2v11.500"/><circle cx="6.800" cy="17.500" r="2.300"/><circle cx="16.800" cy="15.500" r="2.300"/>', trophy: '<path d="M8 4h8v5.500a4 4 0 0 1-8 0zM8 6H4.500c0 3 1.500 4.800 3.900 5M16 6h3.500c0 3-1.500 4.800-3.900 5M12 13.500V17M8.500 20h7M9.500 20c0-2 1-3 2.500-3s2.500 1 2.500 3"/>', film: '<rect x="3.500" y="5" width="17" height="14" rx="2"/><path d="M8 5v14M16 5v14M3.500 12h17M3.500 8.500H8M3.500 15.500H8M16 8.500h4.500M16 15.500h4.500"/>'
@@ -130,7 +133,9 @@ function lens(entry) {
   return `<div class="photo" style="--ratio:${m.aspectRatio}" data-ratio="${m.aspectRatio}" ${m.focus ? `data-focus='${JSON.stringify([m.focus.x + m.focus.width / 2, m.focus.y + m.focus.height / 2])}'` : ''}>${img(entry.world, m)}${m.focus ? `<div class="lens" style="left:50%;top:50%" aria-hidden="true">${img(entry.world, { ...m, altText: '' })}</div>` : ''}</div>
   ${m.focus ? `<div style="text-align:center;margin:14px 0 10px"><button class="pill glass accent" data-do="look" data-label="${esc(m.focus.label)}">${icon('look')}<span>Detail zeigen</span></button></div>` : ''}`
 }
+const vinyl = (entry, big) => `<div class="vinyl${big ? ' big' : ''}" style="${tint(tones(entry))}"><div class="disc"><i data-file="${esc(entry.media.file)}" data-world="${entry.world}"></i></div>${img(entry.world, entry.media, 'class="sleeve"')}</div><div class="pad" style="text-align:center">${credit(entry.media)}</div>`
 function stage(entry) {
+  if (entry.world === 'music' && entry.media) return vinyl(entry, true)
   if (entry.world === 'runeterra' && entry.media) return splash(entry.world, entry.media)
   if (entry.world === 'photography' && entry.media) return `<div style="padding:12px 0 6px">${lens(entry)}<div class="pad">${credit(entry.media)}</div></div>`
   if (books(entry).some(b => b.cover)) return bookStage(entry.world, books(entry))
@@ -235,6 +240,7 @@ function pickerScreen() {
   const list = Object.keys(WORLDS).filter(w => open[w])
   const front = { literature: () => { const all = open.literature.library.entries.flatMap(books).filter(b => b.cover); const pick = ['9783868207088', '9783257064230', '9783630874876'].map(i => all.find(b => b.isbn === i)).filter(Boolean); return bookStage('literature', pick.length > 2 ? pick : all, 290) },
     photography: () => { const all = open.photography.library.entries.filter(e => e.media); const pick = ['pho-osun', 'pho-feuertanz', 'pho-surfer-tahiti'].map(i => all.find(e => e.id === i)).filter(Boolean); return `<div class="prints">${(pick.length > 2 ? pick : all.slice(-3)).map(e => img('photography', e.media)).join('')}</div>` },
+    music: () => { const all = open.music.library.entries.filter(e => e.media); return `<div class="crate">${all.slice(0, 3).map(e => img('music', e.media)).join('')}</div>` },
     runeterra: () => { const all = open.runeterra.library.entries.filter(e => e.media); const pick = ['rif-fortiche', 'rif-faker-zahlen', 'rif-ao-shin'].map(i => all.find(e => e.id === i)).filter(Boolean); return `<div class="splashes">${(pick.length > 2 ? pick : all.slice(0, 3)).map(e => img('runeterra', e.media)).join('')}</div>` } }
   return `<section class="screen dark w-photography" style="--canvas:#000">${list.map((w, i) => `<div class="room" data-room="${w}" style="${tint(WORLDS[w].tones)};transition:opacity .8s;opacity:${i ? 0 : 1}"><i></i><i></i><i></i></div>`).join('')}<span class="year">2027</span><div class="worlds">${list.map(w => `<article class="world dark w-${w}" data-world="${w}"><div class="stage">${front[w]()}</div><div class="pad"><p class="name">${esc(open[w].recipient)}</p><h2>${WORLDS[w].title}</h2><p style="color:var(--quiet)">${WORLDS[w].tagline}</p><div class="actions"><button class="main" data-do="enter" data-id="${w}">Öffnen</button></div></div></article>`).join('')}</div><div class="dots">${list.map((w, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div></section>`
 }
@@ -310,7 +316,7 @@ function settingsSheet() {
   ${world === 'literature' ? `<div class="stack" style="gap:6px"><span class="small">Erscheinungsbild</span><div class="seg">${[['auto', 'System'], ['light', 'Hell'], ['dark', 'Dunkel']].map(([id, n]) => `<button aria-pressed="${look === id}" data-look="${id}">${n}</button>`).join('')}</div></div>` : ''}
   <button class="pill glass" data-intro>${icon(WORLDS[world].icons[0])}Über diesen Kalender</button>
   <button class="pill glass" data-export>${icon('share')}Alle Gedanken sichern</button>
-  <a class="pill glass" href="${BASE}${{ literature: 'worte', photography: 'bilder', runeterra: 'karte' }[world]}/erinnerung.ics">${icon('bell')}Tägliche Erinnerung um 8 Uhr</a>
+  <a class="pill glass" href="${BASE}${{ literature: 'worte', photography: 'bilder', runeterra: 'karte', music: 'klang' }[world]}/erinnerung.ics">${icon('bell')}Tägliche Erinnerung um 8 Uhr</a>
   <p class="small">Legt im Kalender einen Termin an, der jeden Morgen um 8 Uhr an den neuen Beitrag erinnert. Danach „Alle hinzufügen“ wählen.</p>
   <p class="small">Gemerktes und Gedanken bleiben auf diesem Gerät. Es gibt kein Konto, keine Werbung und keine Auswertung. Dieser Kalender ist ein privates Geschenk. Buchumschläge und Bilder gehören den genannten Verlagen, Museen und Studios.</p><button class="main" data-close>Fertig</button>`, box => {
     box.querySelector('input').onchange = e => { store.set('name.' + world, e.target.value.trim()) }
@@ -362,7 +368,7 @@ async function start() {
   if (!Object.keys(open).length) return gate(locks)
   store.set('words', words)
   // Auf der eigenen Seite (worte/, bilder/, karte/) gibt es nur den eigenen Kalender, auch wenn auf dem Gerät mehrere freigeschaltet sind.
-  const home = { worte: 'literature', bilder: 'photography', karte: 'runeterra' }[location.pathname.split('/').filter(Boolean).pop()]
+  const home = { worte: 'literature', bilder: 'photography', karte: 'runeterra', klang: 'music' }[location.pathname.split('/').filter(Boolean).pop()]
   if (home && open[home]) for (const id of Object.keys(open)) if (id !== home) delete open[id]
   const linked = Object.keys(locks).filter(id => params.get(id) && open[id])
   world = home && open[home] ? home : linked.length === 1 ? linked[0] : many() ? (params.get('welt') || null) : Object.keys(open)[0]
