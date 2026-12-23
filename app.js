@@ -81,7 +81,9 @@ function hydrate(root) {
 
 // ——— Kalender ———
 const iso = date => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
-const today = () => /^\d{4}-\d\d-\d\d$/.test(params.get('tag') ?? '') ? params.get('tag') : iso(new Date())
+// ?tag=JJJJ-MM-TT stellt zum Testen ein anderes Datum ein. Auf der veröffentlichten Seite nur für vergangene Tage, damit niemand vorblättern kann.
+const LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname)
+const today = () => { const real = iso(new Date()), tag = params.get('tag') ?? ''; return /^\d{4}-\d\d-\d\d$/.test(tag) && (LOCAL || tag <= real) ? tag : real }
 const parts = day => { const [y, m, d] = day.split('-').map(Number); return { y, m, d, month: MONTHS[m - 1], weekday: DAYS[new Date(y, m - 1, d).getDay()] } }
 const short = day => { const p = parts(day); return `${p.d}. ${p.month}` }
 const FIRST = '2027-01-01', LAST = '2027-12-31'
@@ -385,8 +387,15 @@ function hint() {
   app.append(box)
 }
 // Neuer Tag, neue Entdeckung.
+// Um Mitternacht (Ortszeit des Geräts) kommt der neue Beitrag, auch wenn die Seite die ganze Nacht offen bleibt.
+// Ist gerade ein Beitrag geöffnet, wartet der Wechsel, bis er geschlossen wird.
 let shownDay = today()
-document.addEventListener('visibilitychange', () => { if (!document.hidden && today() !== shownDay) location.reload() })
+const dayCheck = () => { if (!document.hidden && today() !== shownDay && !history.state?.story) location.reload() }
+document.addEventListener('visibilitychange', dayCheck)
+addEventListener('focus', dayCheck)
+addEventListener('pageshow', dayCheck)
+addEventListener('popstate', () => setTimeout(dayCheck, 400))
+setInterval(dayCheck, 20000)
 
 start().catch(error => {
   console.error(error)
