@@ -218,22 +218,3 @@ textarea { min-height: 180px; resize: none; }
 .topics p { color: var(--quiet); font: 400 16px/1.42 var(--sans); margin-top: 2px; }
 
 a.pill { color: inherit; text-decoration: none; }
-
-/* Liner Notes: Plattenhülle mit herausgezogener Platte */
-.w-music { --accent: #ffb08a; --on-accent: #2a0f05; --display: var(--sans); --body: var(--sans); --ink: #fff; --quiet: rgba(255,255,255,.64); --canvas: #0d0816; --raised: #1d1529; --line: rgba(255,255,255,.13); --glass: rgba(140,110,170,.24); --edge: rgba(255,255,255,.26); --base: #0b0712; --mix: 60%; }
-.w-music h1, .w-music .date b, .w-music .name { letter-spacing: -.03em; }
-.vinyl { position: relative; width: min(66vw, 300px); aspect-ratio: 1; margin: 22px auto 14px; transform: translateX(-13%); }
-.vinyl .sleeve { position: relative; z-index: 2; width: 100%; height: 100%; object-fit: cover; border-radius: 6px; box-shadow: 0 28px 50px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.1); }
-.vinyl .disc { position: absolute; z-index: 1; top: 3%; left: 30%; width: 94%; aspect-ratio: 1; border-radius: 50%;
-  background: radial-gradient(circle, #0b0b0d 0 2.4%, transparent 2.6%), repeating-radial-gradient(circle, #141416 0 1.2px, #1d1d20 1.6px 2.6px), #111;
-  box-shadow: 0 18px 40px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.06); animation: spin 9s linear infinite; }
-.vinyl .disc::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 30deg, transparent 0 14%, rgba(255,255,255,.09) 18%, transparent 24% 60%, rgba(255,255,255,.06) 66%, transparent 72%); }
-.vinyl .disc i { position: absolute; left: 35%; top: 35%; width: 30%; height: 30%; border-radius: 50%; background: #333 center / cover; box-shadow: 0 0 0 3px rgba(0,0,0,.4); }
-.vinyl .disc i::after { content: ""; position: absolute; left: 46%; top: 46%; width: 8%; height: 8%; border-radius: 50%; background: #0b0712; }
-@keyframes spin { to { transform: rotate(360deg) } }
-@media (prefers-reduced-motion: reduce) { .vinyl .disc { animation: none } }
-.crate { height: min(46dvh, 420px); position: relative; perspective: 1200px; }
-.crate img { position: absolute; left: 50%; top: 50%; width: 58%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; box-shadow: 0 26px 50px rgba(0,0,0,.6); }
-.crate img:nth-child(1) { transform: translate(-96%, -78%) rotateY(22deg) rotate(-8deg) scale(.8); filter: brightness(.8); }
-.crate img:nth-child(2) { transform: translate(-4%, -74%) rotateY(-22deg) rotate(7deg) scale(.78); filter: brightness(.8); }
-.crate img:nth-child(3) { transform: translate(-50%, -44%); }
