@@ -134,11 +134,12 @@ function stage(entry) {
   if (entry.world === 'runeterra' && entry.media) return splash(entry.world, entry.media)
   if (entry.world === 'photography' && entry.media) return `<div style="padding:12px 0 6px">${lens(entry)}<div class="pad">${credit(entry.media)}</div></div>`
   if (books(entry).some(b => b.cover)) return bookStage(entry.world, books(entry))
-  return `<div class="pad" style="padding-block:24px"><div class="card glass" style="border-radius:32px;padding:28px;transform:perspective(900px) rotateY(-8deg)"><h1>${esc(entry.title)}</h1><p class="lead" style="margin-top:12px">${esc(entry.blocks[0]?.text)}</p></div></div>`
+  const topic = open[entry.world]?.topics?.find(t => t.name === entry.category)
+  return `<div class="pad" style="padding-block:24px"><div class="card glass index" style="border-radius:32px;padding:26px 28px 30px;transform:perspective(900px) rotateY(-8deg)"><span class="accent">${icon(topic?.icon ?? 'note')}</span><p>${esc(entry.subtitle)}</p></div></div>`
 }
 function tile(entry) {
   const cover = entry.book?.cover, media = entry.media
-  return `<button class="tile" data-do="open" data-id="${entry.id}" style="${tint(tones(entry))}"><span class="pic ${media ? '' : 'cover'}">${media ? img(entry.world, media, `loading="lazy" style="object-position:${entry.world === 'runeterra' ? gaze(media, 1).toFixed(0) : 50}% 30%"`) : cover ? img(entry.world, cover) : ''}</span><b>${esc(entry.title)}</b><small>${short(entry.date)}</small></button>`
+  return `<button class="tile" data-do="open" data-id="${entry.id}" style="${tint(tones(entry))}"><span class="pic ${media ? '' : 'cover'}">${media ? img(entry.world, media, `loading="lazy" style="object-position:${entry.world === 'runeterra' ? gaze(media, 1).toFixed(0) : 50}% 30%"`) : cover ? img(entry.world, cover) : `<em>${esc(entry.subtitle)}</em>`}</span><b>${esc(entry.title)}</b><small>${short(entry.date)}</small></button>`
 }
 function recent(world, except) {
   const list = out(world).filter(e => e.id !== except).slice(0, 8)
@@ -198,7 +199,7 @@ function block(entry, b) {
 }
 const facts = list => list.length ? `<dl class="card facts" style="margin:0;padding-block:8px">${list.map(b => `<div><dt>${esc(b.heading)}</dt><dd class="${b.nature}">${esc(b.text)}</dd></div>`).join('')}</dl>` : ''
 function footer(entry) {
-  const note = notes()[entry.id], related = out(entry.world).filter(e => e.id !== entry.id && e.tags.some(t => entry.tags.includes(t))).slice(0, 3)
+  const note = notes()[entry.id], related = out(entry.world).filter(e => e.id !== entry.id && (e.tags ?? []).some(t => (entry.tags ?? []).includes(t))).slice(0, 3)
   return `<div class="pad stack" style="gap:34px;margin-top:44px">
   ${books(entry).length ? `<section class="stack"><h2>${books(entry).length > 1 ? 'Die Bücher dazu' : 'Das Buch dazu'}</h2>${books(entry).map(b => shop(entry.world, b)).join('')}</section>` : ''}
   ${noteCard(entry, note)}

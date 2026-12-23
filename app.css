@@ -78,7 +78,7 @@ h3 { font: 700 20px/1.25 var(--display); }
 .kicker { font-weight: 600; font-size: 15px; color: var(--quiet); }
 .credit { font-size: 11px; line-height: 1.35; color: var(--quiet); display: block; }
 .nature { font-size: 13px; font-weight: 600; color: var(--quiet); }
-.quote { font: 600 28px/1.25 var(--display); }
+.quote { font: 600 28px/1.25 var(--display); white-space: pre-line; }
 
 .card { background: var(--raised); border-radius: 26px; padding: 20px; }
 .w-literature:not(.dark) .card { box-shadow: 0 10px 34px rgba(60,40,20,.08); }
@@ -218,3 +218,9 @@ textarea { min-height: 180px; resize: none; }
 .topics p { color: var(--quiet); font: 400 16px/1.42 var(--sans); margin-top: 2px; }
 
 a.pill { color: inherit; text-decoration: none; }
+
+/* Beiträge ohne Bild: eine Karteikarte mit dem Untertitel statt doppeltem Text */
+.card.index { display: grid; gap: 14px; }
+.card.index .accent svg { width: 30px; height: 30px; }
+.card.index p { font: 600 25px/1.28 var(--display); letter-spacing: -.01em; color: var(--ink); text-wrap: balance; }
+.tile .pic > em { font: italic 500 14px/1.3 var(--display); color: #fff; padding: 14px; text-align: left; align-self: end; justify-self: start; text-shadow: 0 1px 8px rgba(0,0,0,.35); }
